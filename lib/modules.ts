@@ -71,6 +71,13 @@ export const MODULES: StudyModule[] = [
     available: true,
   },
   {
+    id: "unitats",
+    href: "/unitats",
+    title: "Conversió d'unitats",
+    description: "Prefixos, factors de conversió, temps, magnituds derivades, m², m³ i litres.",
+    available: true,
+  },
+  {
     id: "examen",
     href: "/examen",
     title: "Examen simulat",

@@ -21,6 +21,8 @@ Modules (each has a short explanation, random exercises with step-by-step correc
 9. Configuració electrònica (shells and subshells, for elements and ions) — **implemented** (`/configuracio`)
 10. Examen simulat: 20 mixed questions from all modules, 60-minute timer, grade, per-topic results and review of failed questions, last attempts in `localStorage` — **implemented** (`/examen`)
 
+Extra module (not in the exam topic list): **Conversió d'unitats** (`/unitats`) — prefixes, time, derived magnitudes, squared/cubic units and litres, from the textbook's "Múltiples i submúltiples" pages. **Implemented**, but not in the simulated exam blueprint.
+
 The numbering follows the exam topic list (items 1–9) the student has to know ("i tot lo del parcial" is covered by the simulated exam).
 
 The module list and each module's `available` flag are in `lib/modules.ts`; the home page renders from it.
@@ -63,6 +65,12 @@ Multiple-choice modules (pictogrames, material, models) share a second split:
 - Drawings are hand-written SVG components: `components/PictogramIcon.tsx`, `components/LabIcon.tsx`, `components/AtomModelIcon.tsx` (switch on the id; they use `currentColor`, so they follow dark mode — the pictograms are always white with a red border). Check them by rendering to PNG after editing; there is no test for them.
 - The pictogram and lab-material names come from photos of the student's textbook (e.g. «Encenedor Bunsen», «Toxicitat aguda», «Perjudicial per al medi ambient»); keep them as printed there. The textbook page has no uses, so the `use`/`task` texts are written from standard lab knowledge and should be checked against class notes.
 - Keep the data unambiguous: two items must not share the same example/use text (tests check uniqueness), because wrong distractors would otherwise be arguable.
+
+Unit conversion (`/unitats`):
+
+- One page with 5 subsections (`UNIT_SECTIONS` in `lib/units.ts`: prefixos, temps, derivades, superior, capacitat). `app/unitats/UnitsApp.tsx` (client) has the chips to switch section, each section's theory (`THEORY`) and its own colour (`COLORS`, full Tailwind class strings so they are detected); the quiz is remounted per section (`key={active}`) and all sections share one scoreboard (`unitats`).
+- `lib/units.ts` — units are parsed from text (`parseCompound("mm·cg/s")`) into prefix + base unit + power; each base has a dimension and a factor (litre = 1e-3 m³, h = 3600 s…), so `convertValue(value, from, to)` works for any compound unit. Exercise pairs per section are lists/generators of unit strings; a candidate is kept only if the answer is "nice" (1e-4 … 1e10, ≤ 6 significant digits, so no repeating decimals). Kinds: `convert`, `pool` (swimming pool in litres), `prefix` (multiple choice). Answers are parsed by `parseNumber` (comma/dot, spaces, `1,5e-3`, `1,5·10⁻³`); `formatQuantity` is the Catalan display (thin spaces from 5 digits, scientific notation for extremes). Steps are generated from the unit pairs, not written by hand.
+- To add a conversion, add the pair of unit strings to the section's list; the tests check dimensions, readable answers and that every exercise has a resolution.
 
 Simulated exam (`/examen`):
 
