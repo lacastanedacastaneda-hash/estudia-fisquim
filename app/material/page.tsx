@@ -13,7 +13,7 @@ export default function LabMaterialPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Material de laboratori</h1>
 
-      <details className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900" open>
+      <details className="rounded-xl border border-zinc-200 bg-card p-4 dark:border-zinc-800" open>
         <summary className="cursor-pointer font-semibold">Explicació</summary>
         <div className="mt-3 space-y-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
           <p>
@@ -50,7 +50,7 @@ export default function LabMaterialPage() {
           {LAB_ITEMS.map((item) => (
             <li
               key={item.id}
-              className="flex gap-3 rounded-xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900"
+              className="flex gap-3 rounded-xl border border-zinc-200 bg-card p-3 dark:border-zinc-800"
             >
               <LabIcon id={item.id} className="h-20 w-20 shrink-0 text-zinc-900 dark:text-zinc-100" />
               <div className="min-w-0 text-sm">

@@ -1,10 +1,39 @@
 @import "tailwindcss";
 
+/* El mode fosc es tria als ajustos: la classe "dark" a <html> (o el dispositiu, en mode automàtic). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+  --card: #ffffff;
+}
+
+html.dark {
+  color-scheme: dark;
+  --card: #18181b;
+}
+
+/* Color de les targetes (ajustos): un to suau per al mode clar i un de fosc per al mode fosc. */
+html[data-card="gris"] { --card: #f4f4f5; }
+html[data-card="blau"] { --card: #eff6ff; }
+html[data-card="verd"] { --card: #f0fdf4; }
+html[data-card="rosa"] { --card: #fdf2f8; }
+html[data-card="groc"] { --card: #fefce8; }
+html[data-card="lila"] { --card: #f5f3ff; }
+html.dark[data-card="gris"] { --card: #27272a; }
+html.dark[data-card="blau"] { --card: #172554; }
+html.dark[data-card="verd"] { --card: #052e16; }
+html.dark[data-card="rosa"] { --card: #500724; }
+html.dark[data-card="groc"] { --card: #422006; }
+html.dark[data-card="lila"] { --card: #2e1065; }
+
+/* L'examen simulat es pot desactivar als ajustos. */
+html[data-exam="off"] [data-exam-only] {
+  display: none;
 }

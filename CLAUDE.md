@@ -94,6 +94,10 @@ Shared pieces:
 - `lib/exercise.ts` — `parseCount` for integers, `parseDecimal`/`isClose` for decimal answers (accepts comma or dot and a trailing unit like `u` or `%`).
 - `lib/random.ts` — `randInt`, `pick`.
 
+## Settings
+
+Gear button at the top right (`components/SettingsMenu.tsx`, in the layout header). Settings live in `lib/settings.ts` (`useSettings`, `updateSettings`, localStorage key `fisquim:settings:v1`): **theme** (auto/light/dark), **card colour** and **exam on/off**. They are applied to `<html>`: class `dark`, `data-card="blau"`, `data-exam="off"`. An inline script in `app/layout.tsx` applies them before first paint (no flash), and `SettingsMenu` keeps them in sync. Dark mode is class-based (`@custom-variant dark` in `app/globals.css`), not `prefers-color-scheme`. Card backgrounds use the `bg-card` utility (CSS variable `--card`, see `globals.css`), **not** `bg-white dark:bg-zinc-900`; use `bg-card` for any new card or box. The home page's Examen section carries `data-exam-only` (hidden by CSS when the exam is off) and `/examen` is wrapped in `ExamGate`.
+
 ## Conventions
 
 - All UI text is Catalan. Use proper chemistry notation: superscript charges (`Ca²⁺`, `Cl⁻`; see `lib/notation.ts`) and the real minus sign `−` (U+2212) in displayed text. Answer parsers should also accept the ASCII `-`.

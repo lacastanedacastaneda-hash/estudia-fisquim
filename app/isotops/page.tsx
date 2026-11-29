@@ -12,7 +12,7 @@ export default function IsotopesPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Isòtops</h1>
 
-      <details className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900" open>
+      <details className="rounded-xl border border-zinc-200 bg-card p-4 dark:border-zinc-800" open>
         <summary className="cursor-pointer font-semibold">Explicació</summary>
         <div className="mt-3 space-y-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
           <p>Un àtom s&apos;escriu amb dos números a l&apos;esquerra del símbol:</p>

@@ -68,7 +68,7 @@ function Explore() {
   return (
     <div className="space-y-4">
       <div
-        className="min-h-36 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+        className="min-h-36 rounded-xl border border-zinc-200 bg-card p-4 dark:border-zinc-800"
         aria-live="polite"
       >
         {e ? (

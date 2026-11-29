@@ -43,7 +43,7 @@ export default function Home() {
         const style = STYLES[g.id];
         const modules = MODULES.filter((m) => m.group === g.id);
         return (
-          <section key={g.id} aria-labelledby={`grup-${g.id}`} className={`space-y-3 rounded-xl border-l-4 pl-3 ${style.bar}`}>
+          <section key={g.id} data-exam-only={g.id === "examen" ? "" : undefined} aria-labelledby={`grup-${g.id}`} className={`space-y-3 rounded-xl border-l-4 pl-3 ${style.bar}`}>
             <div className={`rounded-lg px-3 py-2 ${style.soft}`}>
               <h2 id={`grup-${g.id}`} className={`text-xl font-bold ${style.title}`}>
                 {g.title}
@@ -67,7 +67,7 @@ export default function Home() {
                 return (
                   <li key={m.id}>
                     {m.available ? (
-                      <Link href={m.href} className={`${base} bg-white dark:bg-zinc-900 ${style.card}`}>
+                      <Link href={m.href} className={`${base} bg-card ${style.card}`}>
                         {content}
                       </Link>
                     ) : (
