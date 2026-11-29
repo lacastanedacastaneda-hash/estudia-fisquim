@@ -346,7 +346,7 @@ export default function UnitsApp() {
         })}
       </nav>
 
-      <section className={`space-y-4 rounded-xl border-l-4 bg-white p-4 dark:bg-zinc-900 ${colors.bar}`}>
+      <section className={`space-y-4 rounded-xl border-l-4 bg-card p-4 ${colors.bar}`}>
         <h2 className={`text-xl font-bold ${colors.title}`}>
           {index + 1}. {section.title}
         </h2>

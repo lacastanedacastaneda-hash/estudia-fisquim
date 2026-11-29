@@ -7,7 +7,7 @@ export default function ScoreBoard({ moduleId }: { moduleId: string }) {
   const pct = score.total ? Math.round((score.correct / score.total) * 100) : 0;
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-card px-4 py-3 dark:border-zinc-800">
       <div>
         <p className="text-xs uppercase tracking-wide text-zinc-500">Encerts</p>
         <p className="text-lg font-semibold tabular-nums">

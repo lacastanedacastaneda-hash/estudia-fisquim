@@ -25,7 +25,7 @@ export default function QuizCard(props: {
   return (
     <form
       onSubmit={onSubmit}
-      className="space-y-5 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+      className="space-y-5 rounded-xl border border-zinc-200 bg-card p-4 dark:border-zinc-800"
     >
       <div>{props.prompt}</div>
       {props.children}

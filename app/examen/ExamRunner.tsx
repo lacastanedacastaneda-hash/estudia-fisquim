@@ -49,7 +49,7 @@ const hrefOf = (moduleId: string) => MODULES.find((m) => m.id === moduleId)?.hre
 type Running = { plan: string[]; index: number; results: ExamResult[]; startedAt: number };
 type Done = { plan: string[]; results: ExamResult[]; seconds: number; timedOut: boolean };
 
-const card = "rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900";
+const card = "rounded-xl border border-zinc-200 bg-card p-4 dark:border-zinc-800";
 
 export default function ExamRunner() {
   return (

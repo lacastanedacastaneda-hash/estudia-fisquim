@@ -14,7 +14,7 @@ export default function FormulationPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Formulació inorgànica</h1>
 
-      <details className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900" open>
+      <details className="rounded-xl border border-zinc-200 bg-card p-4 dark:border-zinc-800" open>
         <summary className="cursor-pointer font-semibold">Explicació</summary>
         <div className="mt-3 space-y-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
           <div className="space-y-2">
