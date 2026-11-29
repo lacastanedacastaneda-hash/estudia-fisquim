@@ -1,4 +1,4 @@
-export type ModuleGroup = "recorda" | "teoria" | "practica";
+export type ModuleGroup = "recorda" | "teoria" | "practica" | "examen";
 
 export type StudyModule = {
   id: string;
@@ -16,11 +16,13 @@ export type StudyModule = {
  * - recorda: coses que sempre s'han de tenir presents (mètode, problemes, gràfics).
  * - teoria: el que s'ha de saber i recordar (noms, dibuixos, definicions, normes).
  * - practica: el que a l'examen surt com a problema o exercici de càlcul.
+ * - examen: l'examen simulat, fora de la pràctica.
  */
 export const GROUPS: { id: ModuleGroup; title: string; description: string }[] = [
   { id: "recorda", title: "Recorda!", description: "Tres coses que has de tenir sempre presents, siguin del tema que siguin." },
   { id: "teoria", title: "Teoria", description: "El que cal saber i recordar: noms, dibuixos, definicions i normes." },
   { id: "practica", title: "Pràctica", description: "Problemes i exercicis de càlcul: aquí s'aprèn operant pas a pas." },
+  { id: "examen", title: "Examen", description: "Posa't a prova amb tot el temari, com el dia de l'examen." },
 ];
 
 export const MODULES: StudyModule[] = [
@@ -134,6 +136,14 @@ export const MODULES: StudyModule[] = [
     group: "practica",
   },
   {
+    id: "dissolucions-practica",
+    href: "/dissolucions#dissolucions",
+    title: "Les dissolucions",
+    description: "Classifica dissolucions i troba el solut i el dissolvent.",
+    available: true,
+    group: "practica",
+  },
+  {
     id: "unitats",
     href: "/unitats",
     title: "Conversió d'unitats",
@@ -155,6 +165,6 @@ export const MODULES: StudyModule[] = [
     title: "Examen simulat",
     description: "20 preguntes barrejades de tots els temes, amb cronòmetre de 60 minuts i nota final.",
     available: true,
-    group: "practica",
+    group: "examen",
   },
 ];

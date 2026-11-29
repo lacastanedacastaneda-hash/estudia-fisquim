@@ -4,7 +4,7 @@ import { GROUPS, MODULES, type ModuleGroup } from "@/lib/modules";
 // Colors dels grans apartats. Les classes s'escriuen senceres perquè Tailwind les detecti.
 const STYLES: Record<ModuleGroup, { title: string; bar: string; card: string; soft: string }> = {
   recorda: {
-    title: "text-amber-700 dark:text-amber-300",
+    title: "text-sky-500 dark:text-sky-300",
     bar: "border-amber-500",
     card: "border-amber-200 hover:border-amber-500 dark:border-amber-900 dark:hover:border-amber-500",
     soft: "bg-amber-50 dark:bg-amber-950/40",
@@ -20,6 +20,12 @@ const STYLES: Record<ModuleGroup, { title: string; bar: string; card: string; so
     bar: "border-fuchsia-600",
     card: "border-fuchsia-200 hover:border-fuchsia-600 dark:border-fuchsia-900 dark:hover:border-fuchsia-500",
     soft: "bg-fuchsia-50 dark:bg-fuchsia-950/40",
+  },
+  examen: {
+    title: "text-indigo-700 dark:text-indigo-300",
+    bar: "border-indigo-600",
+    card: "border-indigo-200 hover:border-indigo-600 dark:border-indigo-900 dark:hover:border-indigo-500",
+    soft: "bg-indigo-50 dark:bg-indigo-950/40",
   },
 };
 
