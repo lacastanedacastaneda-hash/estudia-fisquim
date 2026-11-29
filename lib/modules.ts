@@ -70,4 +70,11 @@ export const MODULES: StudyModule[] = [
     description: "Escriu la configuració per capes i subnivells.",
     available: true,
   },
+  {
+    id: "examen",
+    href: "/examen",
+    title: "Examen simulat",
+    description: "20 preguntes barrejades de tots els temes, amb cronòmetre de 60 minuts i nota final.",
+    available: true,
+  },
 ];
