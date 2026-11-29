@@ -22,25 +22,30 @@ export default function LabMaterialPage() {
           </p>
           <ul className="list-disc space-y-1 pl-5">
             <li>
-              <strong>Mesurar volums:</strong> la proveta (volum aproximat), la pipeta, la bureta i el matràs aforat
-              (volums exactes).
+              <strong>Mesurar volums:</strong> proveta (aproximat), pipeta, comptagotes, bureta i matràs aforat
+              (exactes).
             </li>
             <li>
-              <strong>Barrejar i escalfar:</strong> got de precipitats, matràs Erlenmeyer, tub d&apos;assaig i bec
-              Bunsen.
+              <strong>Barrejar, reaccionar i escalfar:</strong> vas de precipitats, tub d&apos;assaig, matràs
+              d&apos;Erlenmeyer, matràs rodó, càpsula de porcellana i encenedor Bunsen.
             </li>
             <li>
-              <strong>Pesar:</strong> balança i vidre de rellotge.
+              <strong>Muntatges i suports:</strong> suport, pinça, trípode, reixeta, gradeta i pinces de gresol.
             </li>
             <li>
-              <strong>Preparar i separar:</strong> morter (triturar) i embut (filtrar o trasvasar).
+              <strong>Separar i purificar:</strong> embut, embut de decantació, cristal·litzador, matràs de
+              destil·lació i refrigerant.
+            </li>
+            <li>
+              <strong>Manipular i netejar:</strong> espàtules, vidre de rellotge, morter, vareta, escombreta, flascó
+              rentador i termòmetre.
             </li>
           </ul>
         </div>
       </details>
 
       <section aria-label="Material de laboratori" className="space-y-3">
-        <h2 className="font-semibold">Instruments</h2>
+        <h2 className="font-semibold">Els 29 instruments del llibre</h2>
         <ul className="grid gap-3 sm:grid-cols-2">
           {LAB_ITEMS.map((item) => (
             <li

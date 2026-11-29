@@ -1,9 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_LAB_ANSWERS, LAB_ITEMS, correctLabExercise, generateLabExercise } from "./lab-material";
 
+const TEXTBOOK_NAMES = [
+  "Vas de precipitats", "Vidre de rellotge", "Espàtules", "Pinça", "Flascó rentador", "Càpsula de porcellana",
+  "Trípode", "Embut", "Morter", "Proveta", "Reixeta", "Suport", "Gradeta", "Comptagotes", "Pipeta",
+  "Pinces de gresol", "Termòmetre", "Escombreta", "Encenedor Bunsen", "Cristal·litzador", "Tub d'assaig",
+  "Embut de decantació", "Refrigerant", "Vareta", "Matràs d'Erlenmeyer", "Matràs rodó", "Matràs de destil·lació",
+  "Matràs aforat", "Bureta",
+];
+
 describe("LAB_ITEMS", () => {
+  it("has exactly the 29 instruments of the textbook page, in order", () => {
+    expect(LAB_ITEMS.map((i) => i.name)).toEqual(TEXTBOOK_NAMES);
+  });
+
   it("has unique ids, names and uses", () => {
-    for (const key of ["id", "name", "use", "task", "the"] as const) {
+    for (const key of ["id", "name", "use", "task"] as const) {
       expect(new Set(LAB_ITEMS.map((i) => i[key])).size).toBe(LAB_ITEMS.length);
     }
   });
@@ -26,7 +38,7 @@ describe("generateLabExercise", () => {
       if (ex.key.startsWith("image")) {
         const item = LAB_ITEMS.find((x) => x.id === ex.correctId)!;
         expect(ex.imageOptions).toBe(true);
-        expect(ex.prompt).toContain(item.the);
+        expect(ex.prompt).toContain(item.name);
       }
       prev = ex;
     }

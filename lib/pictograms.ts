@@ -10,6 +10,7 @@ import type { Correction } from "./exercise";
 import { pick } from "./random";
 
 // Pictogrames de seguretat (sistema GHS/CLP): dades i generador d'exercicis.
+// Els noms són els del llibre de text (apartat de seguretat al laboratori).
 
 export type Pictogram = {
   id: string;
@@ -49,7 +50,7 @@ export const PICTOGRAMS: Pictogram[] = [
   },
   {
     id: "gas",
-    name: "Gas a pressió",
+    name: "Gas de pressió",
     drawing: "una bombona de gas",
     meaning: "Conté gas a pressió: pot explotar si s'escalfa.",
     precaution: "No escalfar el recipient ni deixar-lo caure; protegir-lo del sol.",
@@ -65,7 +66,7 @@ export const PICTOGRAMS: Pictogram[] = [
   },
   {
     id: "toxic",
-    name: "Tòxic",
+    name: "Toxicitat aguda",
     drawing: "una calavera amb dues tíbies creuades",
     meaning: "Pot causar una intoxicació greu o la mort per ingestió, inhalació o contacte.",
     precaution: "Evitar qualsevol contacte, no empassar-lo ni respirar-lo, i treballar amb protecció.",
@@ -73,23 +74,23 @@ export const PICTOGRAMS: Pictogram[] = [
   },
   {
     id: "irritant",
-    name: "Irritant o nociu",
+    name: "Toxicitat: irritació",
     drawing: "un signe d'exclamació",
     meaning: "Irrita la pell, els ulls o les vies respiratòries i pot ser nociu o provocar al·lèrgies.",
     precaution: "Evitar el contacte amb la pell i els ulls i no respirar-ne els vapors.",
     examples: "detergents, lleixiu diluït, productes de neteja domèstics",
   },
   {
-    id: "salut",
-    name: "Perill greu per a la salut",
+    id: "cancerigen",
+    name: "Cancerigen",
     drawing: "una silueta humana amb una estrella al pit",
-    meaning: "Pot ser cancerigen, alterar el material genètic o danyar òrgans a llarg termini.",
+    meaning: "Pot provocar càncer, alterar el material genètic o danyar òrgans a llarg termini.",
     precaution: "Evitar l'exposició: treballar amb protecció i bona ventilació.",
     examples: "amiant, formaldehid",
   },
   {
     id: "medi",
-    name: "Perillós per al medi ambient",
+    name: "Perjudicial per al medi ambient",
     drawing: "un arbre mort i un peix",
     meaning: "És tòxic per als organismes aquàtics i pot contaminar rius i mars.",
     precaution: "No abocar-lo a l'aigua ni al desguàs; portar-lo a un punt de recollida.",
