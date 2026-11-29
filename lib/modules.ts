@@ -8,6 +8,13 @@ export type StudyModule = {
 
 export const MODULES: StudyModule[] = [
   {
+    id: "pictogrames",
+    href: "/pictogrames",
+    title: "Pictogrames de seguretat",
+    description: "Reconeix els 9 pictogrames, el seu significat i la precaució que demanen.",
+    available: true,
+  },
+  {
     id: "formulacio",
     href: "/formulacio",
     title: "Formulació inorgànica",

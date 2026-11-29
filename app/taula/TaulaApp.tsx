@@ -123,7 +123,7 @@ function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-function Quiz() {
+export function Quiz() {
   const { exercise, answers, setAnswer, correction, checked, check, next } = useQuiz({
     moduleId: "taula",
     generate: generatePTExercise,
