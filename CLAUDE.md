@@ -23,6 +23,8 @@ Modules (each has a short explanation, random exercises with step-by-step correc
 
 Extra module (not in the exam topic list): **Conversió d'unitats** (`/unitats`) — prefixes, time, derived magnitudes, squared/cubic units and litres, from the textbook's "Múltiples i submúltiples" pages. **Implemented**, but not in the simulated exam blueprint.
 
+Extra module: **Dissolucions i concentració** (`/dissolucions`) — two subsections from textbook unit 9: "Les dissolucions" (solut, dissolvent, solubilitat, diluïda/concentrada/saturada) and "La concentració" (%m, %V, g/L, solving for any unknown). Theory is written for a 14-year-old. **Implemented**, not in the exam blueprint. Same page layout as `/unitats` (chips + one coloured section at a time, `lib/solutions.ts`, shared `components/Frac.tsx`); questions carry their own prompt and step-by-step text, built at generation time.
+
 The numbering follows the exam topic list (items 1–9) the student has to know ("i tot lo del parcial" is covered by the simulated exam).
 
 The module list and each module's `available` flag are in `lib/modules.ts`; the home page renders from it.
