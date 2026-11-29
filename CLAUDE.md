@@ -25,6 +25,8 @@ Extra module (not in the exam topic list): **Conversió d'unitats** (`/unitats`)
 
 Extra module: **Dissolucions i concentració** (`/dissolucions`) — two subsections from textbook unit 9: "Les dissolucions" (solut, dissolvent, solubilitat, diluïda/concentrada/saturada) and "La concentració" (%m, %V, g/L, solving for any unknown). Theory is written for a 14-year-old. **Implemented**, not in the exam blueprint. Same page layout as `/unitats` (chips + one coloured section at a time, `lib/solutions.ts`, shared `components/Frac.tsx`); questions carry their own prompt and step-by-step text, built at generation time.
 
+Home page layout: three big sections defined by `GROUPS` in `lib/modules.ts`, each module has a `group`. **Recorda!** (amber): `/recorda`, three subsections (mètode científic, com fer un problema, com fer un gràfic; no quiz). **Teoria** (green): content to know/memorise (pictogrames, material, formulació, models, taula, "Les dissolucions"). **Pràctica** (fuchsia, the complement of green): what appears in the exam as problems or calculations (ions, isòtops, massa, configuració, unitats, "La concentració", examen simulat). A card's `href` can end in `#section` (e.g. `/dissolucions#concentracio`); pages with sections read it with `useHashSection` (`lib/hash-section.ts`). `/dissolucions` is one page shown by two cards, one in Teoria and one in Pràctica. When adding a module, give it a `group`.
+
 The numbering follows the exam topic list (items 1–9) the student has to know ("i tot lo del parcial" is covered by the simulated exam).
 
 The module list and each module's `available` flag are in `lib/modules.ts`; the home page renders from it.

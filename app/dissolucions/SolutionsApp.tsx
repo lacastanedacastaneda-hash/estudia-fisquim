@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useHashSection } from "@/lib/hash-section";
 import ClientOnly from "@/components/ClientOnly";
 import { Example, formulaBox } from "@/components/Explanation";
 import { Chain, Frac } from "@/components/Frac";
@@ -343,7 +344,7 @@ const THEORY: Record<SolutionSectionId, () => ReactNode> = {
 // ───────────────────────── Aplicació ─────────────────────────
 
 export default function SolutionsApp() {
-  const [active, setActive] = useState<SolutionSectionId>("dissolucions");
+  const [active, setActive] = useHashSection(SOLUTION_SECTIONS.map((s) => s.id), "dissolucions");
   const index = SOLUTION_SECTIONS.findIndex((s) => s.id === active);
   const section = SOLUTION_SECTIONS[index];
   const colors = COLORS[active];
