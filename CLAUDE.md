@@ -10,8 +10,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Modules (each has a short explanation, random exercises with step-by-step correction, and a score counter):
 
-1. Pictogrames de seguretat: the 9 GHS pictograms (name, meaning, precaution, drawing, example products) — **implemented** (`/pictogrames`)
-2. Material de laboratori: 12 instruments (name, use, task, drawing) — **implemented** (`/material`)
+1. Pictogrames de seguretat: the 9 GHS pictograms with the textbook's names (name, meaning, precaution, drawing, example products) — **implemented** (`/pictogrames`)
+2. Material de laboratori: the 29 instruments of the textbook page, in book order (name, use, task, drawing) — **implemented** (`/material`)
 3. Formulació inorgànica: name ↔ formula for oxides, hydrides and binary salts, systematic and Stock nomenclature — **implemented** (`/formulacio`)
 4. Models atòmics: Dalton, Thomson, Rutherford, Bohr, Schrödinger (drawing, scientist, description, year, features, chronological order) — **implemented** (`/models`)
 5. Taula periòdica interactiva + quiz — **implemented** (`/taula`)
@@ -61,6 +61,7 @@ Multiple-choice modules (pictogrames, material, models) share a second split:
 - `lib/choice.ts` — `ChoiceExercise` (prompt, optional `visual` drawing id, `imageOptions` when the options are drawings, `options`, `correctId`, `steps`), `buildOptions` (correct + distinct distractors, shuffled), `generateDifferent` (never repeats the previous `key`), `correctChoiceExercise`, `shuffle`. Each module's `lib/<module>.ts` holds its data array and a generator that picks a question kind.
 - `components/quiz/ChoiceView.tsx` renders the prompt, the drawing and the options (text or drawings) and highlights the correct/wrong option after checking; it takes the module's SVG component as `Visual`. `components/quiz/OrderField.tsx` is the tap-to-order input used by the chronological-order question in `/models`.
 - Drawings are hand-written SVG components: `components/PictogramIcon.tsx`, `components/LabIcon.tsx`, `components/AtomModelIcon.tsx` (switch on the id; they use `currentColor`, so they follow dark mode — the pictograms are always white with a red border). Check them by rendering to PNG after editing; there is no test for them.
+- The pictogram and lab-material names come from photos of the student's textbook (e.g. «Encenedor Bunsen», «Toxicitat aguda», «Perjudicial per al medi ambient»); keep them as printed there. The textbook page has no uses, so the `use`/`task` texts are written from standard lab knowledge and should be checked against class notes.
 - Keep the data unambiguous: two items must not share the same example/use text (tests check uniqueness), because wrong distractors would otherwise be arguable.
 
 Simulated exam (`/examen`):

@@ -26,7 +26,12 @@ function Symbol({ id }: { id: string }) {
         </>
       );
     case "inflamable":
-      return <path d={FLAME} fill={INK} />;
+      return (
+        <>
+          <path d={FLAME} fill={INK} transform="translate(0 -4)" />
+          <line x1="36" y1="82" x2="64" y2="82" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+        </>
+      );
     case "comburent":
       return (
         <>
@@ -36,12 +41,12 @@ function Symbol({ id }: { id: string }) {
       );
     case "gas":
       return (
-        <>
+        <g transform="rotate(-65 50 52)">
           <rect x="36" y="38" width="28" height="42" rx="11" fill={INK} />
           <rect x="45" y="29" width="10" height="12" fill={INK} />
           <rect x="41" y="24" width="18" height="6" rx="2" fill={INK} />
           <line x1="36" y1="56" x2="64" y2="56" stroke="#fff" strokeWidth="2.5" />
-        </>
+        </g>
       );
     case "corrosiu":
       return (
@@ -88,7 +93,7 @@ function Symbol({ id }: { id: string }) {
           <circle cx="50" cy="70" r="6" fill={INK} />
         </>
       );
-    case "salut":
+    case "cancerigen":
       return (
         <>
           <circle cx="50" cy="28" r="9" fill={INK} />
