@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import type { Correction } from "@/lib/exercise";
 import { useScore } from "@/lib/progress";
+import { useExamHooks } from "./ExamContext";
 
 /** Estat comú d'un exercici: generar, respondre, corregir, comptar i passar al següent. */
 export function useQuiz<E, A extends object>(options: {
@@ -13,6 +14,7 @@ export function useQuiz<E, A extends object>(options: {
 }) {
   const { moduleId, generate, emptyAnswers, correct } = options;
   const { record } = useScore(moduleId);
+  const exam = useExamHooks();
   const [exercise, setExercise] = useState<E>(() => generate());
   const [answers, setAnswers] = useState<A>(emptyAnswers);
   const [correction, setCorrection] = useState<Correction | null>(null);
@@ -24,10 +26,15 @@ export function useQuiz<E, A extends object>(options: {
   function check() {
     const result = correct(exercise, answers);
     setCorrection(result);
-    record(result.ok);
+    if (exam) exam.onResult(moduleId, result);
+    else record(result.ok);
   }
 
   function next() {
+    if (exam) {
+      exam.onNext();
+      return;
+    }
     setExercise(generate(exercise));
     setAnswers(emptyAnswers);
     setCorrection(null);

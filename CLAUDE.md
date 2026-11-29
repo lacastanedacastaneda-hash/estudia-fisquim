@@ -10,12 +10,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Modules (each has a short explanation, random exercises with step-by-step correction, and a score counter):
 
-1. Formulació inorgànica: name ↔ formula for oxides, hydrides and binary salts, systematic and Stock nomenclature — **implemented** (`/formulacio`)
-2. Taula periòdica interactiva + quiz — **implemented** (`/taula`)
-3. Ions (anions/cations) — **implemented** (`/ions`)
-4. Isòtops (ᴬ_Z X → protons, neutrons, electrons) — **implemented** (`/isotops`)
-5. Massa atòmica i molecular (weighted isotope average, abundances from average, molecular mass) — **implemented** (`/massa`)
-6. Configuració electrònica (shells and subshells, for elements and ions) — **implemented** (`/configuracio`)
+1. Pictogrames de seguretat: the 9 GHS pictograms (name, meaning, precaution, drawing, example products) — **implemented** (`/pictogrames`)
+2. Material de laboratori: 12 instruments (name, use, task, drawing) — **implemented** (`/material`)
+3. Formulació inorgànica: name ↔ formula for oxides, hydrides and binary salts, systematic and Stock nomenclature — **implemented** (`/formulacio`)
+4. Models atòmics: Dalton, Thomson, Rutherford, Bohr, Schrödinger (drawing, scientist, description, year, features, chronological order) — **implemented** (`/models`)
+5. Taula periòdica interactiva + quiz — **implemented** (`/taula`)
+6. Ions (anions/cations) — **implemented** (`/ions`)
+7. Isòtops (ᴬ_Z X → protons, neutrons, electrons) — **implemented** (`/isotops`)
+8. Massa atòmica i molecular (weighted isotope average, abundances from average, molecular mass) — **implemented** (`/massa`)
+9. Configuració electrònica (shells and subshells, for elements and ions) — **implemented** (`/configuracio`)
+10. Examen simulat: 20 mixed questions from all modules, 60-minute timer, grade, per-topic results and review of failed questions, last attempts in `localStorage` — **implemented** (`/examen`)
+
+The numbering follows the exam topic list (items 1–9) the student has to know ("i tot lo del parcial" is covered by the simulated exam).
 
 The module list and each module's `available` flag are in `lib/modules.ts`; the home page renders from it.
 
@@ -30,7 +36,7 @@ The module list and each module's `available` flag are in `lib/modules.ts`; the 
 
 ```bash
 npm run dev     # dev server at http://localhost:3000
-npm run build   # static export to out/ (also type-checks)
+npm run build   # static export to out/ (also type-checks; needs internet for Google Fonts)
 npm run lint    # ESLint (flat config in eslint.config.mjs)
 npm test        # Vitest, single run
 npm run test:watch                    # Vitest in watch mode
@@ -48,7 +54,19 @@ Each module follows the same split:
 - `app/<module>/page.tsx` — server component: metadata, the explanation text, `<ScoreBoard moduleId=…>`, and the quiz.
 - `app/<module>/<Module>Quiz.tsx` — client component. Wraps its content in `<ClientOnly>` (random exercises must only be generated in the browser, or the prerendered HTML won't match on hydration), uses `useQuiz({ moduleId, generate, emptyAnswers, correct })` for state and scoring, and renders a `QuizCard` (prompt, Comprova/Següent button, correction panel) with inputs from `components/quiz/fields.tsx`.
 
-To add a module: write `lib/<module>.ts` following this shape, add the two `app/<module>/` files, and set `available: true` in `lib/modules.ts`.
+To add a module: write `lib/<module>.ts` following this shape, add the two `app/<module>/` files, and add the entry (with `available: true`) to `lib/modules.ts`. The order in `MODULES` is the order on the home page.
+
+Multiple-choice modules (pictogrames, material, models) share a second split:
+
+- `lib/choice.ts` — `ChoiceExercise` (prompt, optional `visual` drawing id, `imageOptions` when the options are drawings, `options`, `correctId`, `steps`), `buildOptions` (correct + distinct distractors, shuffled), `generateDifferent` (never repeats the previous `key`), `correctChoiceExercise`, `shuffle`. Each module's `lib/<module>.ts` holds its data array and a generator that picks a question kind.
+- `components/quiz/ChoiceView.tsx` renders the prompt, the drawing and the options (text or drawings) and highlights the correct/wrong option after checking; it takes the module's SVG component as `Visual`. `components/quiz/OrderField.tsx` is the tap-to-order input used by the chronological-order question in `/models`.
+- Drawings are hand-written SVG components: `components/PictogramIcon.tsx`, `components/LabIcon.tsx`, `components/AtomModelIcon.tsx` (switch on the id; they use `currentColor`, so they follow dark mode — the pictograms are always white with a red border). Check them by rendering to PNG after editing; there is no test for them.
+- Keep the data unambiguous: two items must not share the same example/use text (tests check uniqueness), because wrong distractors would otherwise be arguable.
+
+Simulated exam (`/examen`):
+
+- `lib/exam.ts` — `EXAM_BLUEPRINT` (questions per module, must only use available modules and add up to 20), `buildExamPlan`, `summarizeExam` (unanswered questions count as wrong), clock helpers. `lib/exam-history.ts` — last 10 attempts in `localStorage` (`fisquim:exams:v1`).
+- `app/examen/ExamRunner.tsx` renders each question with the module's own quiz component (`QUIZZES` map). It works through `components/quiz/ExamContext.tsx`: inside the provider, `useQuiz` does **not** record to the module scoreboard and does **not** generate a new exercise — it calls `onResult(moduleId, correction)` and `onNext()` instead, and `QuizCard` shows the context's `nextLabel`. A new module that uses `useQuiz` + `QuizCard` can join the exam by adding its quiz component to `QUIZZES` and an entry to `EXAM_BLUEPRINT`. `TaulaApp.tsx` exports its `Quiz` for this.
 
 Shared pieces:
 

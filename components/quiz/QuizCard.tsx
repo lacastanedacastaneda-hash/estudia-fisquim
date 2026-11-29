@@ -2,6 +2,7 @@
 
 import type { FormEvent, ReactNode } from "react";
 import type { Correction } from "@/lib/exercise";
+import { useExamHooks } from "./ExamContext";
 
 /** Targeta d'exercici: enunciat, camps, correcció i botó Comprova / Següent. */
 export default function QuizCard(props: {
@@ -13,6 +14,7 @@ export default function QuizCard(props: {
   onNext: () => void;
 }) {
   const checked = props.correction !== null;
+  const exam = useExamHooks();
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -33,7 +35,7 @@ export default function QuizCard(props: {
         disabled={!checked && !props.complete}
         className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-40"
       >
-        {checked ? "Següent exercici" : "Comprova"}
+        {checked ? (exam?.nextLabel ?? "Següent exercici") : "Comprova"}
       </button>
     </form>
   );
