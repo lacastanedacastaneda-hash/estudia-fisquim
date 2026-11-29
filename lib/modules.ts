@@ -29,6 +29,13 @@ export const MODULES: StudyModule[] = [
     available: true,
   },
   {
+    id: "models",
+    href: "/models",
+    title: "Models atòmics",
+    description: "Nom, ordre i característiques dels models de Dalton a Schrödinger.",
+    available: true,
+  },
+  {
     id: "taula",
     href: "/taula",
     title: "Taula periòdica",
