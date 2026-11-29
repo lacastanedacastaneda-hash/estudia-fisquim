@@ -30,12 +30,12 @@ const COLORS: Record<
     soft: "bg-cyan-50 dark:bg-cyan-950/50",
   },
   concentracio: {
-    chip: "border-orange-300 text-orange-700 dark:border-orange-800 dark:text-orange-300",
-    chipOn: "border-orange-500 bg-orange-500 text-white",
-    title: "text-orange-700 dark:text-orange-300",
-    bar: "border-orange-500",
-    tag: "bg-orange-500",
-    soft: "bg-orange-50 dark:bg-orange-950/50",
+    chip: "border-green-300 text-green-700 dark:border-green-800 dark:text-green-300",
+    chipOn: "border-green-600 bg-green-600 text-white",
+    title: "text-green-700 dark:text-green-300",
+    bar: "border-green-500",
+    tag: "bg-green-600",
+    soft: "bg-green-50 dark:bg-green-950/50",
   },
 };
 
@@ -217,7 +217,7 @@ const THEORY: Record<SolutionSectionId, () => ReactNode> = {
         Dir que una dissolució és «diluïda» o «concentrada» és útil, però no n&apos;hi ha prou: <em>quant</em> de
         concentrada? Per saber-ho amb exactitud cal fer números. Per això es defineix la <strong>concentració</strong>.
       </p>
-      <p className="rounded-xl border-2 border-orange-300 bg-orange-50 px-3 py-2 dark:border-orange-800 dark:bg-orange-950/50">
+      <p className="rounded-xl border-2 border-green-300 bg-green-50 px-3 py-2 dark:border-green-800 dark:bg-green-950/50">
         La <strong>concentració</strong> expressa de manera numèrica la relació en què es troba el solut respecte al
         dissolvent o la dissolució.
       </p>
@@ -229,7 +229,7 @@ const THEORY: Record<SolutionSectionId, () => ReactNode> = {
         </p>
       </Tip>
 
-      <h3 className="pt-1 text-base font-bold text-orange-700 dark:text-orange-300">1. Percentatge en massa (%m)</h3>
+      <h3 className="pt-1 text-base font-bold text-green-700 dark:text-green-300">1. Percentatge en massa (%m)</h3>
       <p>Respon a: «de cada 100 g de dissolució, quants grams són de solut?».</p>
       <Chain>
         <span>%m =</span>
@@ -246,7 +246,7 @@ const THEORY: Record<SolutionSectionId, () => ReactNode> = {
         <p>El percentatge en massa és del 25 % en ibuprofèn: una quarta part del comprimit és medicament.</p>
       </Example>
 
-      <h3 className="pt-1 text-base font-bold text-orange-700 dark:text-orange-300">2. Percentatge en volum (%V)</h3>
+      <h3 className="pt-1 text-base font-bold text-green-700 dark:text-green-300">2. Percentatge en volum (%V)</h3>
       <p>Igual, però amb volums: «de cada 100 mL de dissolució, quants mL són de solut?». És el que veus a les begudes.</p>
       <Chain>
         <span>%V =</span>
@@ -271,7 +271,7 @@ const THEORY: Record<SolutionSectionId, () => ReactNode> = {
         se simplifiquen. Si multipliquem el resultat per cent, s&apos;expressa en tant per cent (%).
       </p>
 
-      <h3 className="pt-1 text-base font-bold text-orange-700 dark:text-orange-300">3. Concentració en g/L</h3>
+      <h3 className="pt-1 text-base font-bold text-green-700 dark:text-green-300">3. Concentració en g/L</h3>
       <p>
         Aquí no multipliquem per 100 i sí que hi ha unitats: <strong>massa de solut entre volum de dissolució</strong>{" "}
         (grams per cada litre, g/L). Respon a: «quants grams de solut hi ha en cada litre de dissolució?».
@@ -295,7 +295,7 @@ const THEORY: Record<SolutionSectionId, () => ReactNode> = {
         <p>Cal agafar 700 mL d&apos;aigua de mar.</p>
       </Example>
 
-      <h3 className="pt-1 text-base font-bold text-orange-700 dark:text-orange-300">Aïllar la incògnita</h3>
+      <h3 className="pt-1 text-base font-bold text-green-700 dark:text-green-300">Aïllar la incògnita</h3>
       <p>Cada fórmula té tres peces; si en saps dues, pots trobar la tercera:</p>
       <div className={`${formulaBox} space-y-2 text-[15px]`}>
         <p>
