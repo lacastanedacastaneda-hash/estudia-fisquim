@@ -4,10 +4,10 @@ import { GROUPS, MODULES, type ModuleGroup } from "@/lib/modules";
 // Colors dels grans apartats. Les classes s'escriuen senceres perquè Tailwind les detecti.
 const STYLES: Record<ModuleGroup, { title: string; bar: string; card: string; soft: string }> = {
   recorda: {
-    title: "text-sky-500 dark:text-sky-300",
-    bar: "border-amber-500",
-    card: "border-amber-200 hover:border-amber-500 dark:border-amber-900 dark:hover:border-amber-500",
-    soft: "bg-amber-50 dark:bg-amber-950/40",
+    title: "text-sky-600 dark:text-sky-300",
+    bar: "border-sky-500",
+    card: "border-sky-200 hover:border-sky-500 dark:border-sky-900 dark:hover:border-sky-500",
+    soft: "bg-sky-50 dark:bg-sky-950/40",
   },
   teoria: {
     title: "text-green-700 dark:text-green-300",

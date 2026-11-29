@@ -16,12 +16,12 @@ const SECTIONS: { id: SectionId; title: string; short: string }[] = [
 // Cada apartat té el seu color. Les classes s'escriuen senceres perquè Tailwind les detecti.
 const COLORS: Record<SectionId, { chip: string; chipOn: string; title: string; bar: string; tag: string; soft: string }> = {
   metode: {
-    chip: "border-amber-300 text-amber-700 dark:border-amber-800 dark:text-amber-300",
-    chipOn: "border-amber-500 bg-amber-500 text-white",
-    title: "text-amber-700 dark:text-amber-300",
-    bar: "border-amber-500",
-    tag: "bg-amber-500",
-    soft: "bg-amber-50 dark:bg-amber-950/50",
+    chip: "border-blue-300 text-blue-700 dark:border-blue-800 dark:text-blue-300",
+    chipOn: "border-blue-600 bg-blue-600 text-white",
+    title: "text-blue-700 dark:text-blue-300",
+    bar: "border-blue-600",
+    tag: "bg-blue-600",
+    soft: "bg-blue-50 dark:bg-blue-950/50",
   },
   problema: {
     chip: "border-sky-300 text-sky-700 dark:border-sky-800 dark:text-sky-300",
