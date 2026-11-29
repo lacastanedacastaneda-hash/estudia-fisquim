@@ -15,6 +15,13 @@ export const MODULES: StudyModule[] = [
     available: true,
   },
   {
+    id: "material",
+    href: "/material",
+    title: "Material de laboratori",
+    description: "Reconeix els instruments pel dibuix i digues per a què serveixen.",
+    available: true,
+  },
+  {
     id: "formulacio",
     href: "/formulacio",
     title: "Formulació inorgànica",
