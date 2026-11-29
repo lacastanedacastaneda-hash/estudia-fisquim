@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import ClientOnly from "@/components/ClientOnly";
 import { Example, formulaBox } from "@/components/Explanation";
+import { Chain, Frac } from "@/components/Frac";
 import QuizCard from "@/components/quiz/QuizCard";
 import { ChoiceField } from "@/components/quiz/fields";
 import { useQuiz } from "@/components/quiz/useQuiz";
@@ -73,21 +74,6 @@ const COLORS: Record<
 };
 
 // ───────────────────────── Peces per escriure la teoria ─────────────────────────
-
-/** Fracció apilada, com al llibre. */
-function Frac({ n, d }: { n: ReactNode; d: ReactNode }) {
-  return (
-    <span className="mx-0.5 inline-flex flex-col items-center align-middle leading-tight">
-      <span className="border-b border-current px-1">{n}</span>
-      <span className="px-1">{d}</span>
-    </span>
-  );
-}
-
-/** Operació en una línia que es parteix en pantalles estretes. */
-function Chain({ children }: { children: ReactNode }) {
-  return <div className={`${formulaBox} flex flex-wrap items-center gap-x-1.5 gap-y-2 text-[15px]`}>{children}</div>;
-}
 
 function Step({ n, color, children }: { n: number; color: SectionId; children: ReactNode }) {
   return (

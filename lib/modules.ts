@@ -78,6 +78,13 @@ export const MODULES: StudyModule[] = [
     available: true,
   },
   {
+    id: "dissolucions",
+    href: "/dissolucions",
+    title: "Dissolucions i concentració",
+    description: "Solut, dissolvent i solubilitat; concentració en %m, %V i g/L.",
+    available: true,
+  },
+  {
     id: "examen",
     href: "/examen",
     title: "Examen simulat",
